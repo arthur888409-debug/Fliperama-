@@ -39,7 +39,8 @@ button.on{background:#a3202a;border-color:#ffd23f}
 #fade{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:0;background:#000}
 #fade.vai{animation:fade .35s ease-out}.cam #fade.vai{background:repeating-linear-gradient(#000 0 3px,#bbb 3px 4px,#222 4px 9px)}
 @keyframes fade{from{opacity:.95}to{opacity:0}}
-</style></head><body>
+</style><link rel="manifest" href="manifest.json">
+</head><body>
 <canvas id="c"></canvas><div id="vg"></div><div id="fade"></div><div id="leg"></div><canvas id="fx" width="120" height="200"></canvas>
 <div id="top"><span id="info"></span><span id="pow"></span><button id="sair" style="min-height:36px">Menu</button></div>
 <div id="map"></div>
@@ -476,4 +477,5 @@ function loop(now){requestAnimationFrame(loop);const dt=Math.min(.05,(now-last)/
   if(monitor&&R()<.05){fx.fillStyle='#fff';fx.fillRect(0,R()*200,120,6)}}}
 document.addEventListener('visibilitychange',()=>{if(ac)document.hidden?ac.suspend():ac.resume()});
 menu();requestAnimationFrame(loop);
-</script></body></html>
+</script><script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js')</script>
+</body></html>

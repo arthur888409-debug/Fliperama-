@@ -17,7 +17,8 @@ li.vazio{border:3px dashed #56609a;justify-content:center;opacity:.75;min-height
 h2{font-size:20px}
 a{display:block;text-align:center;background:var(--red);color:#fff;font-weight:700;text-decoration:none;padding:14px;border-radius:4px}
 a:focus-visible{outline:3px solid var(--gold)}
-</style></head><body><main>
+</style><link rel="manifest" href="manifest.json">
+</head><body><main>
 <h1>Fliperama do Calande</h1>
 <p>Escolha um jogo.</p>
 <ul>
@@ -27,4 +28,5 @@ a:focus-visible{outline:3px solid var(--gold)}
 <a href="fnac.html">Jogar FNAC</a></li>
 <li class="vazio"><h2>Próximo jogo</h2><p>Este lugar está livre.</p></li>
 </ul>
-</main></body></html>
+</main><script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js')</script>
+</body></html>
