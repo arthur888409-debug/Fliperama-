@@ -200,14 +200,14 @@ function step(a){const node=a.route[a.i];
  if(node==='L'||node==='R'){const s=side[node];if(s.closed){sfx.porta(node==='L'?-1:1);a.route=a.route.slice(0,-1).reverse();a.i=0;a.back=true;a.atDoor=false;a.to=spot(a,a.route[0]);a.wait=1;return}return scare(a)}
  if(a.back&&a.i===a.route.length-1){a.back=false;a.route=pick(a);a.i=0;a.wait=delay(a);return}
  const nx=a.route[++a.i];a.to=spot(a,nx);a.atDoor=nx==='L'||nx==='R';
- a.wait=a.atDoor?Math.max(3.5,8-night):STOP.includes(nx)&&!a.back&&!a.pressa?delay(a):.1;
+ a.wait=a.atDoor?2:STOP.includes(nx)&&!a.back&&!a.pressa?delay(a):.1;
  sfx.passo(lado(a.to));if((a.atDoor||R()<.2)&&sfx[a.n])sfx[a.n](lado(a.to))}
 function move(a,dt,t){if(night<a.from){anim(a,'idle',0,t);return}const p=a.m.position,d=a.to.clone().sub(p),len=d.length(),walk=len>.08;
  if(walk){const v=a.n==='Calande'?(a.to.z>-11?5:2.4):a.n==='Poda'?4:3;const passo=Math.min(len,v*dt);p.add(d.setLength(passo));girar(a.m,Math.atan2(d.x,d.z),dt);anim(a,a.to.z>-11&&a.n!=='Vaquerinho'?'run':'walk',passo,t)}
  else{girar(a.m,a.atDoor?(p.x<0?Math.PI/2:-Math.PI/2):0,dt);
   if(a.atDoor){const k=a.route[a.i];if(!a.bang&&side[k].closed){a.bang=2.4;a.hit=0}
    if(a.bang){a.bang-=dt;if((a.hit-=dt)<=0){a.hit=.57;const lado=k==='L'?-1:1;noise(.2,1,350,lado);tone(75,.25,.6,'square',lado,35);side[k].tremor=.18}
-    anim(a,'bang',0,t);if(a.bang<=0){a.bang=0;step(a)}return}}anim(a,a.atDoor&&a.wait<1.5?'attack':'idle',0,t);
+    anim(a,'bang',0,t);if(a.bang<=0){a.bang=0;step(a)}return}}anim(a,a.atDoor&&a.wait<1?'attack':'idle',0,t);
   if(!(a.n==='Poda'&&monitor&&CAM[a.route[a.i]]===view)&&(a.wait-=dt)<=0)step(a)}}
 
 /* ANIMAÇÃO */
@@ -261,7 +261,7 @@ function depois(a){a.folga=12;a.atDoor=false;
   if(!a.back){a.route=a.route.slice(0,a.i+1).reverse();a.i=0;a.back=true}a.pressa=false;a.to=spot(a,a.route[a.i])}
  else{ /* avança para atacar, sem parar nas salas */
   a.pressa=true;const n=a.route[a.i];a.to=spot(a,n);a.atDoor=n==='L'||n==='R'}
- a.wait=a.atDoor?Math.max(3.5,8-night):.6}
+ a.wait=a.atDoor?2:.6}
 function trombada(dt,t){const c=A[0];A.forEach(a=>a.folga=Math.max(0,(a.folga||0)-dt));
  if(!cena){vit=[A[1],A[2]].find(a=>night>=a.from&&!a.folga&&!a.bang&&!c.bang&&c.m.position.distanceTo(a.m.position)<=1);if(!vit)return;
   solta=vit===A[1]&&night<4;total=cena=solta?5.2:3;$('leg').textContent='Sai da frente, sua peste!';tocarVoz('sai');
